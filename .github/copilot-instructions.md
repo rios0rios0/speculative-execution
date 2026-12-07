@@ -28,7 +28,7 @@ This repository contains educational proof-of-concept (PoC) implementations of t
 | `virt_address` | `Tests/VirtAddress.c` | Virtual-to-physical translation |
 | `size_of` | `Tests/SizeOf.c` | sizeof vs strlen demo |
 
-**Technology Stack:** C99 (`_GNU_SOURCE`), inline x86/x86-64 AT&T assembly, `rdtscp`/`rdtsc`, `clflush` (`_mm_clflush`), `sigaction`, `sched_setaffinity`, CMake 3.13+
+**Technology Stack:** C99 (`_GNU_SOURCE` in the Meltdown source only), inline x86/x86-64 AT&T assembly, `rdtscp`/`rdtsc`, `clflush` (`_mm_clflush`), `sigaction`, `sched_setaffinity`, CMake 3.13+
 
 **No build or deployment pipelines and no automated tests** -- this is a research/educational project. CI is limited to a PR gate (`.github/workflows/checks.yaml`, rebase status + changelog fragment) plus the Claude review and `@claude` mention workflows.
 
@@ -169,7 +169,7 @@ All exploits in this repository use the same fundamental technique:
 
 | Component | Technology |
 |-----------|------------|
-| Language | C99 with GNU extensions (`_GNU_SOURCE`, `#define _GNU_SOURCE`) |
+| Language | C99; `Meltdown/paboldin/script.c` alone adds GNU extensions (`#define _GNU_SOURCE`) |
 | Assembly | Inline x86/x86-64 AT&T syntax for speculative load gadgets |
 | Timing | `rdtscp` / `rdtsc` hardware timestamp counters |
 | Cache manipulation | `clflush` via `_mm_clflush` intrinsic (`<immintrin.h>`) |
@@ -199,7 +199,7 @@ There are **no build or test pipelines** in this repository — no target is com
    make
    ```
 5. Test your changes manually by running the relevant binary
-6. Commit following the [commit conventions](https://github.com/rios0rios0/guide/wiki/Life-Cycle/Git-Flow)
+6. Commit following the [commit conventions](https://github.com/rios0rios0/guide/wiki/Git-Flow)
 7. Open a pull request against `main`
 
 For full coding standards, testing patterns, architecture guidelines, and commit conventions, refer to the **[Development Guide](https://github.com/rios0rios0/guide/wiki)**.

@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `AGENTS.md` to name the Claude review and mention workflows alongside the `checks` gate, corrected the CMake target count in `README.md`, scoped `_GNU_SOURCE` to the Meltdown source in `README.md` and `.github/copilot-instructions.md`, and fixed the Git Flow guide link in `CONTRIBUTING.md` and `.github/copilot-instructions.md`'
+time: '2026-12-07T09:27:03.753128548Z'

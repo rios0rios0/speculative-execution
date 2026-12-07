@@ -36,7 +36,7 @@ A collection of proof-of-concept implementations and supporting test utilities f
 
 | Component | Technology |
 |-----------|------------|
-| Language | C99 with GNU extensions (`_GNU_SOURCE`) |
+| Language | C99 (GNU extensions via `_GNU_SOURCE` in the Meltdown source only) |
 | Assembly | Inline x86/x86-64 AT&T syntax (speculative load gadgets) |
 | Timing | `rdtscp` / `rdtsc` hardware timestamp counters |
 | Cache manipulation | `clflush` (via `_mm_clflush` intrinsic) |
@@ -48,7 +48,7 @@ A collection of proof-of-concept implementations and supporting test utilities f
 ## Project Structure
 
 ```
-CMakeLists.txt                          # Build configuration (13 targets)
+CMakeLists.txt                          # Build configuration (10 targets)
 Meltdown/
   paboldin/
     script.c                            # Meltdown PoC: reads kernel memory via speculative execution

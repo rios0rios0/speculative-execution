@@ -8,7 +8,7 @@ This file provides guidance to AI coding agents (Claude Code, Codex, Cursor, Git
 mkdir build && cd build && cmake .. && make
 ```
 
-Requires GCC 7+, CMake 3.13+, Linux x86-64. Produces 10 binaries in `build/`. No automated tests -- all verification is manual. CI is a single PR gate (`.github/workflows/checks.yaml`) enforcing rebase status and a changelog fragment; it does not build or run anything.
+Requires GCC 7+, CMake 3.13+, Linux x86-64. Produces 10 binaries in `build/`. No automated tests -- all verification is manual. CI does not build or run anything: `.github/workflows/checks.yaml` is the PR gate (rebase status and a changelog fragment), and `claude-review.yaml` / `claude-mention.yaml` call the shared Claude workflows in `rios0rios0/pipelines`.
 
 Meltdown has a standalone build: `cd Meltdown/paboldin && make -f Makefile.txt && ./run.sh`
 
