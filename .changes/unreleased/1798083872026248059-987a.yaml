@@ -1,0 +1,3 @@
+kind: 'Fixed'
+body: 'fixed the `size_of` demo (`Tests/SizeOf.c`), which crashed on any input because it read standard input into a string literal, and otherwise printed whatever followed the unterminated `msg` in memory: it no longer reads standard input, `msg` ends with a terminator, and the six sizes are printed with `%zu` instead of `%d`'
+time: '2026-12-24T03:44:32.026158403Z'
