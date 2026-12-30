@@ -22,6 +22,12 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-30
+
+### Fixed
+
+- fixed the `size_of` demo (`Tests/SizeOf.c`), which crashed on any input because it read standard input into a string literal, and otherwise printed whatever followed the unterminated `msg` in memory: it no longer reads standard input, `msg` ends with a terminator, and the six sizes are printed with `%zu` instead of `%d`
+
 ## [0.6.0] - 2026-12-23
 
 ### Added
